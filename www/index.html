@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bunga Finanças Pro Offline</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <h1>Controle Financeiro Pro 💰</h1>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="summary-view">Resumo</button>
+            <button class="tab-btn" data-tab="history-view">Histórico</button>
+            <button class="tab-btn" data-tab="add-view">Adicionar</button>
+        </nav>
+
+        <section id="summary-view" class="view active">
+            <div class="balance-card">
+                <span class="label">SALDO TOTAL</span>
+                <h2 id="balance-total" class="total">R$ 0,00</h2>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-item income">
+                    <span class="label">Receitas</span>
+                    <p id="money-plus" class="value">R$ 0,00</p>
+                </div>
+                <div class="stat-item expense">
+                    <span class="label">Despesas</span>
+                    <p id="money-minus" class="value">R$ 0,00</p>
+                </div>
+            </div>
+
+            <div class="tips-panel">
+                <h3 class="view-title">Ideias para Economizar 💡</h3>
+                <p id="savings-tip">Carregando dicas...</p>
+            </div>
+        </section>
+
+        <section id="history-view" class="view">
+            <h3 class="view-title">Histórico Detalhado</h3>
+            
+            <div class="form-group filter-month-group">
+                <label for="month-filter">Filtrar por Mês:</label>
+                <select id="month-filter" class="form-control">
+                    <option value="all">Todos os Meses</option>
+                    </select>
+            </div>
+            
+            <ul id="transactions-list" class="transactions-list">
+                </ul>
+        </section>
+
+        <section id="add-view" class="view">
+            <h3 class="view-title">Nova Transação</h3>
+            <form id="form-transaction" class="form-transaction">
+                <div class="form-group">
+                    <label for="text">Descrição</label>
+                    <input type="text" id="text" placeholder="Ex: Venda Cosméticos, Aluguel" required />
+                </div>
+                <div class="form-group">
+                    <label for="amount">Valor (R$)</label>
+                    <input type="number" id="amount" placeholder="500.00 ou -150.00" step="0.01" required />
+                    <small>Use **sinal de menos (-) para despesas**.</small>
+                </div>
+                <button class="btn-primary">Registrar Transação</button>
+            </form>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
